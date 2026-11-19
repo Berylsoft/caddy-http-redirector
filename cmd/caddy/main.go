@@ -6,9 +6,9 @@
 package main
 
 import (
+	_ "github.com/Berylsoft/caddy-http-redirector"
 	caddycmd "github.com/caddyserver/caddy/v2/cmd"
 	_ "github.com/caddyserver/caddy/v2/modules/standard"
-	_ "github.com/Berylsoft/caddy-http-redirector"
 )
 
 func main() {

@@ -367,6 +367,7 @@ func (h *Handler) initEventLineAt(now int64) string {
 	})
 }
 
+// aislop-ignore-next-line complexity/too-many-params
 func (h *Handler) requestEventLine(now int64, xff, reqID, ua *string, remoteAddr, scope, key string, hit bool) string {
 	return marshalEvent(logEvent{
 		Time: now,
