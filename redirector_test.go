@@ -63,6 +63,27 @@ docs    docs.example.com/
 			},
 		},
 		{
+			name: "comments are ignored",
+			content: `# leading comment
+#another comment
+   # indented comment
+
+home    example.com/
+
+	# tab-indented comment
+`,
+			want: map[string]string{
+				"home": "https://example.com/",
+			},
+		},
+		{
+			name:    "hash inside target is preserved",
+			content: "fragment example.com/page#section\n",
+			want: map[string]string{
+				"fragment": "https://example.com/page#section",
+			},
+		},
+		{
 			name:    "empty content",
 			content: "",
 			want:    map[string]string{},

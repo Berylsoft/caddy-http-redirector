@@ -92,9 +92,10 @@ curl http://localhost:8081/lookup/alice@example.com
 
 ### 表文件格式
 
-每行一个 `<key> <target>`，以空白分隔，空行会被忽略：
+每行一个 `<key> <target>`，以空白分隔；空行和以 `#` 开头的行会被忽略：
 
 ```text
+# <key>           <target>
 home            example.com/
 docs            docs.example.com/
 http-example    http://example.com/http
@@ -102,6 +103,7 @@ https-example   https://example.com/https
 ```
 
 - 未带 scheme 的 target 默认补 `https://`；`http://` 和 `https://` 开头的不变。也可以开启 `no_fill_https` 完全禁用补全。
+- 注释必须独占整行，允许前导空白；key 或 target 内部的 `#` 不会被当作注释。
 - 重复 key 会导致 Caddy 加载配置失败。
 - 单行不是恰好两个字段、或配置不是合法 UTF-8，也会导致加载失败。
 - 远程配置源必须返回 `200`；读取上限为 10 MiB，HTTP 超时为 30 秒。

@@ -186,15 +186,17 @@ func readConfig(r io.Reader) (string, error) {
 	return string(body), nil
 }
 
-// parseTable parses a key/link table. Each non-empty line contains exactly
-// one key and one target separated by whitespace.
+// parseTable parses a key/link table. Each line contains exactly one key and
+// one target separated by whitespace. Blank lines and lines whose first
+// non-whitespace character is '#' are ignored.
 func parseTable(content string, noFillHTTPS bool) (map[string]string, error) {
 	table := make(map[string]string)
 	for lineNo, line := range strings.Split(content, "\n") {
-		fields := strings.Fields(line)
-		if len(fields) == 0 {
+		line = strings.TrimSpace(line)
+		if line == "" || strings.HasPrefix(line, "#") {
 			continue
 		}
+		fields := strings.Fields(line)
 		if len(fields) != 2 {
 			return nil, fmt.Errorf("line %d: expected 2 fields, got %d", lineNo+1, len(fields))
 		}

@@ -92,9 +92,10 @@ curl http://localhost:8081/lookup/alice@example.com
 
 ### Table file format
 
-Each line contains one `<key> <target>` pair separated by whitespace; blank lines are ignored:
+Each line contains one `<key> <target>` pair separated by whitespace; blank lines and lines starting with `#` are ignored:
 
 ```text
+# <key>           <target>
 home            example.com/
 docs            docs.example.com/
 http-example    http://example.com/http
@@ -102,6 +103,7 @@ https-example   https://example.com/https
 ```
 
 - Targets without a scheme get an `https://` prefix; `http://` and `https://` targets are left unchanged. `no_fill_https` disables prefixing entirely.
+- Comments must occupy the whole line; leading whitespace is allowed. A `#` inside a key or target is not treated as a comment.
 - Duplicate keys cause Caddy configuration loading to fail.
 - A line that does not have exactly two fields, or a config that is not valid UTF-8, also causes loading to fail.
 - Remote config sources must return `200`; reads are limited to 10 MiB and the HTTP timeout is 30 seconds.

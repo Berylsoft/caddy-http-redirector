@@ -1,8 +1,11 @@
+# key/link table; lines starting with '#' are comments
+
 home            example.com/
 docs            docs.example.com/
 api             api.example.com/v1/
 status          status.example.com/
 blog            blog.example.com/
 
+# targets that already include a scheme are kept as-is
 http-example    http://example.com/http
 https-example   https://example.com/https
